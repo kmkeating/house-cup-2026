@@ -26,6 +26,8 @@
       --forest: #1e4231;
       --border: rgba(140, 102, 35, 0.35);
       --shadow: 0 6px 20px rgba(36, 25, 20, 0.09);
+      --sq-light: #f6ebd4;
+      --sq-dark: #c9ab78;
     }
 
     * {
@@ -548,26 +550,41 @@
       color: var(--crimson);
     }
 
-    .opening-item {
+    .opening-item, .tactic-card {
       background: #fffdf8;
-      border-left: 3px solid var(--crimson);
-      border-top: 1px solid rgba(140, 102, 35, 0.25);
-      border-right: 1px solid rgba(140, 102, 35, 0.25);
-      border-bottom: 1px solid rgba(140, 102, 35, 0.25);
-      border-radius: 0 8px 8px 0;
+      border: 1px solid rgba(140, 102, 35, 0.25);
+      border-radius: 8px;
       padding: 10px 12px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .opening-item {
+      border-left: 3px solid var(--crimson);
+      border-radius: 0 8px 8px 0;
     }
 
     .opening-item.black-side {
       border-left-color: var(--forest);
     }
 
+    .tactic-card {
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .play-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .opening-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -578,41 +595,95 @@
       color: var(--ink);
     }
 
+    .tactic-card strong {
+      font-family: 'Cinzel', serif;
+      font-size: 0.84rem;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 3px;
+    }
+
     .opening-moves {
       font-family: 'Inter', monospace;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       background: var(--gold-soft);
       color: var(--crimson-deep);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
     }
 
-    .opening-desc {
-      font-size: 0.9rem;
+    .opening-desc, .tactic-card span {
+      font-size: 0.88rem;
       color: var(--ink-muted);
       margin-top: 4px;
-    }
-
-    .tactic-card {
-      background: #fffdf8;
-      border: 1px solid rgba(140, 102, 35, 0.3);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-    }
-
-    .tactic-card strong {
-      font-family: 'Cinzel', serif;
-      font-size: 0.82rem;
-      color: var(--crimson);
       display: block;
-      margin-bottom: 2px;
     }
 
-    .tactic-card span {
-      font-size: 0.9rem;
-      color: var(--ink);
+    /* Mini Parchment Chessboard */
+    .mini-board-wrap {
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      border: 1.5px solid var(--gold);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(36, 25, 20, 0.12);
+      background: var(--sq-light);
+    }
+
+    @media (min-width: 440px) {
+      .mini-board-wrap {
+        width: 128px;
+        height: 128px;
+      }
+    }
+
+    .mini-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 100%;
+      height: 100%;
+    }
+
+    .mini-sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      line-height: 1;
+      user-select: none;
+      position: relative;
+    }
+
+    @media (min-width: 440px) {
+      .mini-sq {
+        font-size: 0.84rem;
+      }
+    }
+
+    .mini-sq.light { background: var(--sq-light); }
+    .mini-sq.dark { background: var(--sq-dark); }
+    .mini-sq.hl { box-shadow: inset 0 0 0 2px rgba(107, 20, 26, 0.65); background-color: rgba(223, 190, 111, 0.65); }
+
+    .mini-piece-w {
+      color: #fffdf8;
+      text-shadow: 0 0 1.5px #241914, 0 1px 1px rgba(36, 25, 20, 0.75);
+    }
+
+    .mini-piece-b {
+      color: #1f1410;
+      text-shadow: 0 0 1px rgba(255, 250, 240, 0.35);
+    }
+
+    .mini-arrows {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     /* Bottom Navigation */
@@ -780,25 +851,36 @@
         <h3 class="section-title" style="font-size: 0.95rem;">Classic White Openings</h3>
         <hr class="gold-rule" />
         <div class="opening-item">
-          <div class="opening-top">
-            <span class="opening-name">The Italian Game</span>
-            <span class="opening-moves">1. e4 e5 2. Nf3 Nc6 3. Bc4</span>
+          <div class="play-info">
+            <div class="opening-top">
+              <span class="opening-name">The Italian Game</span>
+              <span class="opening-moves">1. e4 e5 2. Nf3 Nc6 3. Bc4</span>
+            </div>
+            <span class="opening-desc">Rapid development aiming straight at Black’s vulnerable f7 square.</span>
           </div>
-          <div class="opening-desc">Rapid development aiming straight at Black’s vulnerable f7 square.</div>
+          <div class="mini-board-wrap" data-fen="r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R" data-hl="c4,f7" data-arrows="c4-f7"></div>
         </div>
+
         <div class="opening-item">
-          <div class="opening-top">
-            <span class="opening-name">The Queen’s Gambit</span>
-            <span class="opening-moves">1. d4 d5 2. c4</span>
+          <div class="play-info">
+            <div class="opening-top">
+              <span class="opening-name">The Queen’s Gambit</span>
+              <span class="opening-moves">1. d4 d5 2. c4</span>
+            </div>
+            <span class="opening-desc">Offers a wing pawn to trade away Black’s center control and open lines.</span>
           </div>
-          <div class="opening-desc">Offers a wing pawn to trade away Black’s center control and open lines.</div>
+          <div class="mini-board-wrap" data-fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR" data-hl="c4,d5" data-arrows="c2-c4,c4-d5"></div>
         </div>
+
         <div class="opening-item">
-          <div class="opening-top">
-            <span class="opening-name">The Ruy Lopez</span>
-            <span class="opening-moves">1. e4 e5 2. Nf3 Nc6 3. Bb5</span>
+          <div class="play-info">
+            <div class="opening-top">
+              <span class="opening-name">The Ruy Lopez</span>
+              <span class="opening-moves">1. e4 e5 2. Nf3 Nc6 3. Bb5</span>
+            </div>
+            <span class="opening-desc">Classic championship pressure on the defender of Black’s center pawn.</span>
           </div>
-          <div class="opening-desc">Classic championship pressure on the defender of Black’s center pawn.</div>
+          <div class="mini-board-wrap" data-fen="r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R" data-hl="b5,c6" data-arrows="b5-c6"></div>
         </div>
       </div>
 
@@ -806,25 +888,36 @@
         <h3 class="section-title" style="font-size: 0.95rem;">Classic Black Defenses</h3>
         <hr class="gold-rule" />
         <div class="opening-item black-side">
-          <div class="opening-top">
-            <span class="opening-name">The Sicilian Defense</span>
-            <span class="opening-moves">1. e4 c5</span>
+          <div class="play-info">
+            <div class="opening-top">
+              <span class="opening-name">The Sicilian Defense</span>
+              <span class="opening-moves">1. e4 c5</span>
+            </div>
+            <span class="opening-desc">Sharp, counter-attacking response that fights asymmetrically for the d4 square.</span>
           </div>
-          <div class="opening-desc">Sharp, counter-attacking response that fights asymmetrically for the d4 square.</div>
+          <div class="mini-board-wrap" data-fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR" data-hl="c5,e4" data-arrows="c7-c5"></div>
         </div>
+
         <div class="opening-item black-side">
-          <div class="opening-top">
-            <span class="opening-name">The Caro-Kann Defense</span>
-            <span class="opening-moves">1. e4 c6 2. d4 d5</span>
+          <div class="play-info">
+            <div class="opening-top">
+              <span class="opening-name">The Caro-Kann Defense</span>
+              <span class="opening-moves">1. e4 c6 2. d4 d5</span>
+            </div>
+            <span class="opening-desc">Rock-solid structure that supports a central strike without blocking your Bishop.</span>
           </div>
-          <div class="opening-desc">Rock-solid structure that supports a central strike without blocking your Bishop.</div>
+          <div class="mini-board-wrap" data-fen="rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR" data-hl="c6,d5" data-arrows="c6-d5"></div>
         </div>
+
         <div class="opening-item black-side">
-          <div class="opening-top">
-            <span class="opening-name">King’s Indian Defense</span>
-            <span class="opening-moves">1. d4 Nf6 2. c4 g6 3. Nc3 Bg7</span>
+          <div class="play-info">
+            <div class="opening-top">
+              <span class="opening-name">King’s Indian Defense</span>
+              <span class="opening-moves">1. d4 Nf6 2. c4 g6 3. Nc3 Bg7</span>
+            </div>
+            <span class="opening-desc">Fianchetto the dark-squared Bishop and launch a coiled kingside counterattack.</span>
           </div>
-          <div class="opening-desc">Fianchetto the dark-squared Bishop and launch a coiled kingside counterattack.</div>
+          <div class="mini-board-wrap" data-fen="rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR" data-hl="g7,f6" data-arrows="g7-d4"></div>
         </div>
       </div>
 
@@ -832,16 +925,27 @@
         <h3 class="section-title" style="font-size: 0.95rem;">Three Quick Tactical Tricks (+5 pts)</h3>
         <hr class="gold-rule" />
         <div class="tactic-card">
-          <strong>1. The Royal Fork</strong>
-          <span>Use a Knight (or Pawn) to attack the King and Queen simultaneously—forcing material gain.</span>
+          <div class="play-info">
+            <strong>1. The Royal Fork</strong>
+            <span>Use a Knight (here on d6) to attack the King (e8) and Queen (c8) simultaneously—forcing material gain.</span>
+          </div>
+          <div class="mini-board-wrap" data-fen="2q1k3/5ppp/3N4/8/8/8/5PPP/6K1" data-hl="d6,c8,e8" data-arrows="d6-c8,d6-e8"></div>
         </div>
+
         <div class="tactic-card">
-          <strong>2. The Absolute Pin</strong>
-          <span>Line up a Bishop, Rook, or Queen so an enemy piece cannot legally move without exposing their King.</span>
+          <div class="play-info">
+            <strong>2. The Absolute Pin</strong>
+            <span>Line up a Rook (e1) so Black’s Queen (e5) cannot move off the file without exposing the King (e8).</span>
+          </div>
+          <div class="mini-board-wrap" data-fen="4k3/5ppp/8/4q3/8/8/5PPP/4R1K1" data-hl="e1,e5,e8" data-arrows="e1-e8"></div>
         </div>
+
         <div class="tactic-card">
-          <strong>3. Discovered Attack</strong>
-          <span>Move one piece out of the way to unleash a hidden check or attack from the piece behind it.</span>
+          <div class="play-info">
+            <strong>3. Discovered Attack</strong>
+            <span>Move the Knight to c6 (attacking the Queen on d8) to unleash a hidden Queen check on e8.</span>
+          </div>
+          <div class="mini-board-wrap" data-fen="3qk3/3p1ppp/2N5/8/8/8/4QPPP/6K1" data-hl="c6,e2,e8,d8" data-arrows="e2-e8,c6-d8"></div>
         </div>
       </div>
     </section>
@@ -944,6 +1048,11 @@
       "King's Indian Defense",
       "Freestyle / Improvised"
     ];
+
+    const PIECE_MAP = {
+      K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+      k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
+    };
 
     let currentBoard = 'kelly';
     let markedState = JSON.parse(localStorage.getItem('hp_bingo_state_2026') || 'null') || {
@@ -1163,8 +1272,100 @@
       renderLedger();
     }
 
+    function renderMiniBoards() {
+      document.querySelectorAll('.mini-board-wrap').forEach((wrap, idx) => {
+        const fen = wrap.dataset.fen;
+        const hlSet = new Set((wrap.dataset.hl || '').split(',').filter(Boolean));
+        const arrows = (wrap.dataset.arrows || '').split(',').filter(Boolean);
+
+        const boardEl = document.createElement('div');
+        boardEl.className = 'mini-board';
+
+        const ranks = fen.split('/');
+        ranks.forEach((rankStr, rIdx) => {
+          let fIdx = 0;
+          for (const ch of rankStr) {
+            if (/[1-8]/.test(ch)) {
+              const emptyCount = parseInt(ch, 10);
+              for (let k = 0; k < emptyCount; k++) {
+                appendSquare(boardEl, rIdx, fIdx, null, hlSet);
+                fIdx++;
+              }
+            } else {
+              appendSquare(boardEl, rIdx, fIdx, ch, hlSet);
+              fIdx++;
+            }
+          }
+        });
+
+        wrap.innerHTML = '';
+        wrap.appendChild(boardEl);
+
+        if (arrows.length) {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('class', 'mini-arrows');
+          svg.setAttribute('viewBox', '0 0 80 80');
+
+          const defs = document.createElementNS(svgNS, 'defs');
+          const marker = document.createElementNS(svgNS, 'marker');
+          const markerId = `arrowhead-${idx}`;
+          marker.setAttribute('id', markerId);
+          marker.setAttribute('markerWidth', '4.5');
+          marker.setAttribute('markerHeight', '4.5');
+          marker.setAttribute('refX', '3.2');
+          marker.setAttribute('refY', '2.25');
+          marker.setAttribute('orient', 'auto');
+          const poly = document.createElementNS(svgNS, 'polygon');
+          poly.setAttribute('points', '0 0, 4.5 2.25, 0 4.5');
+          poly.setAttribute('fill', 'rgba(107, 20, 26, 0.85)');
+          marker.appendChild(poly);
+          defs.appendChild(marker);
+          svg.appendChild(defs);
+
+          arrows.forEach(pair => {
+            const [from, to] = pair.split('-');
+            if (!from || !to) return;
+            const x1 = (from.charCodeAt(0) - 97) * 10 + 5;
+            const y1 = (8 - parseInt(from[1], 10)) * 10 + 5;
+            const x2 = (to.charCodeAt(0) - 97) * 10 + 5;
+            const y2 = (8 - parseInt(to[1], 10)) * 10 + 5;
+
+            const line = document.createElementNS(svgNS, 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('stroke', 'rgba(107, 20, 26, 0.82)');
+            line.setAttribute('stroke-width', '2.1');
+            line.setAttribute('stroke-linecap', 'round');
+            line.setAttribute('marker-end', `url(#${markerId})`);
+            svg.appendChild(line);
+          });
+
+          wrap.appendChild(svg);
+        }
+      });
+    }
+
+    function appendSquare(boardEl, rIdx, fIdx, piece, hlSet) {
+      const sq = document.createElement('div');
+      const sqName = String.fromCharCode(97 + fIdx) + (8 - rIdx);
+      const isLight = (rIdx + fIdx) % 2 === 0;
+      sq.className = `mini-sq ${isLight ? 'light' : 'dark'}${hlSet.has(sqName) ? ' hl' : ''}`;
+      if (piece && PIECE_MAP[piece]) {
+        const span = document.createElement('span');
+        const isWhite = piece === piece.toUpperCase();
+        span.className = isWhite ? 'mini-piece-w' : 'mini-piece-b';
+        span.textContent = PIECE_MAP[piece];
+        sq.appendChild(span);
+      }
+      boardEl.appendChild(sq);
+    }
+
     renderBingo();
     renderLedger();
+    renderMiniBoards();
   </script>
 </body>
 </html>
